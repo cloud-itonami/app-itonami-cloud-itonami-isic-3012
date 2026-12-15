@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-3012
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.boatbuildingplantoperations.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-3012")
+  (:iri-base "https://itonami.cloud/ns/boat-building-plant-operations#")
+
+  (class :boat-building-plant-operations/ProductionBatch
+    (:extends [:kotoba/Resource])
+    (:implements [:boat-building-plant-operations/DomainGovernedArtifact])
+    (:primary-key :boat-building-plant-operations/batchId)
+    (:required [:boat-building-plant-operations/batchId :boat-building-plant-operations/productCategory :boat-building-plant-operations/hullLengthMm :boat-building-plant-operations/quantity :boat-building-plant-operations/hullDefectRate :boat-building-plant-operations/batchOpenedAt :boat-building-plant-operations/sessionId])
+    (:invariant "hullDefectRate must be between 0.0 and 1.0 inclusive; quantity must be a positive integer.")
+    (:meaning "Autonomous governor that monitors production batch metrics and triggers alerts when hull-defect-rate exceeds threshold."))
+
+  (class :boat-building-plant-operations/ManufacturingLine
+    (:extends [:kotoba/Resource])
+    (:implements [:boat-building-plant-operations/DomainGovernedArtifact])
+    (:primary-key :boat-building-plant-operations/lineId)
+    (:required [:boat-building-plant-operations/lineId :boat-building-plant-operations/lineName :boat-building-plant-operations/isOperational :boat-building-plant-operations/lastMaintenanceAt :boat-building-plant-operations/capacityPerDay :boat-building-plant-operations/batchId :boat-building-plant-operations/testId])
+    (:invariant "A line cannot be scheduled for production if isOperational is false.")
+    (:meaning "Coordinates scheduling of hull-molding, rigging, final-assembly, and water-test lines based on batch demand."))
+
+  (class :boat-building-plant-operations/SafetyConcern
+    (:extends [:kotoba/Resource])
+    (:implements [:boat-building-plant-operations/DomainGovernedArtifact])
+    (:primary-key :boat-building-plant-operations/concernId)
+    (:required [:boat-building-plant-operations/concernId :boat-building-plant-operations/severity :boat-building-plant-operations/description :boat-building-plant-operations/flaggedAt :boat-building-plant-operations/isResolved :boat-building-plant-operations/lineId])
+    (:invariant "Once a SafetyConcern is flagged, it cannot be deleted; only the isResolved flag may transition from false to true.")
+    (:meaning "Append-only audit ledger that records all safety concerns and their resolution status for regulatory traceability."))
+
+  (class :boat-building-plant-operations/ShipmentOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:boat-building-plant-operations/DomainGovernedArtifact])
+    (:primary-key :boat-building-plant-operations/shipmentId)
+    (:required [:boat-building-plant-operations/shipmentId :boat-building-plant-operations/destinationRegion :boat-building-plant-operations/estimatedWeightKg :boat-building-plant-operations/dispatchedAt :boat-building-plant-operations/isDelivered :boat-building-plant-operations/batchId])
+    (:invariant "A ShipmentOrder cannot be dispatched unless all linked WaterTestRecords have passed=true.")
+    (:meaning "Manages outbound shipment coordination for finished pleasure and sporting boats leaving the plant."))
+
+  (class :boat-building-plant-operations/WaterTestRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:boat-building-plant-operations/DomainGovernedArtifact])
+    (:primary-key :boat-building-plant-operations/testId)
+    (:required [:boat-building-plant-operations/testId :boat-building-plant-operations/buoyancyScore :boat-building-plant-operations/stabilityScore :boat-building-plant-operations/testedAt :boat-building-plant-operations/passed])
+    (:invariant "An OperatorSession can only be started when operatorId matches a verified identity record.")
+    (:meaning "Validates that only qualified plant operators can initiate sessions and access plant operations records."))
+
+  (class :boat-building-plant-operations/OperatorSession
+    (:extends [:kotoba/Resource])
+    (:implements [:boat-building-plant-operations/DomainGovernedArtifact])
+    (:primary-key :boat-building-plant-operations/sessionId)
+    (:required [:boat-building-plant-operations/sessionId :boat-building-plant-operations/operatorId :boat-building-plant-operations/startedAt :boat-building-plant-operations/isActive])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A session record for the qualified plant operator interacting with the BoatAdvisor governance actor."))
+
+  (relation :boat-building-plant-operations/batchProducedOnLine
+    (:from :boat-building-plant-operations/ProductionBatch)
+    (:to :boat-building-plant-operations/ManufacturingLine)
+    (:foreign-key :boat-building-plant-operations/batchId))
+
+  (relation :boat-building-plant-operations/lineHasSafetyConcern
+    (:from :boat-building-plant-operations/ManufacturingLine)
+    (:to :boat-building-plant-operations/SafetyConcern)
+    (:foreign-key :boat-building-plant-operations/lineId))
+
+  (relation :boat-building-plant-operations/batchShippedViaOrder
+    (:from :boat-building-plant-operations/ProductionBatch)
+    (:to :boat-building-plant-operations/ShipmentOrder)
+    (:foreign-key :boat-building-plant-operations/batchId))
+
+  (relation :boat-building-plant-operations/boatTestedOnLine
+    (:from :boat-building-plant-operations/WaterTestRecord)
+    (:to :boat-building-plant-operations/ManufacturingLine)
+    (:foreign-key :boat-building-plant-operations/testId))
+
+  (relation :boat-building-plant-operations/operatorMonitorsBatch
+    (:from :boat-building-plant-operations/OperatorSession)
+    (:to :boat-building-plant-operations/ProductionBatch)
+    (:foreign-key :boat-building-plant-operations/sessionId))
+
+  (action :boat-building-plant-operations/open-production-batch
+    (:target :boat-building-plant-operations/ProductionBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Opens a new production batch by recording product category, hull length, quantity, and initial hull-defect rate."))
+
+  (action :boat-building-plant-operations/flag-safety-concern
+    (:target :boat-building-plant-operations/SafetyConcern)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Flags a new safety concern against a manufacturing line or batch with severity and description."))
+
+  (action :boat-building-plant-operations/dispatch-shipment-order
+    (:target :boat-building-plant-operations/ShipmentOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Dispatches a shipment order by setting the dispatchedAt timestamp and marking it as in transit."))
+
+  (action :boat-building-plant-operations/record-water-test-result
+    (:target :boat-building-plant-operations/WaterTestRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records buoyancy and stability scores for a finished boat and marks pass/fail status."))
+
+  (action :boat-building-plant-operations/start-operator-session
+    (:target :boat-building-plant-operations/OperatorSession)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a new operator session for the qualified plant operator to interact with the governance actor."))
+
+  (action :boat-building-plant-operations/resolve-safety-concern
+    (:target :boat-building-plant-operations/SafetyConcern)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks an existing safety concern as resolved after corrective action has been taken."))
+
+)

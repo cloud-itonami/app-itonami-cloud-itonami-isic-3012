@@ -1,9 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProductionBatch } from './ProductionBatch.js';
-import type { SafetyConcern } from './SafetyConcern.js';
-import type { WaterTestRecord } from './WaterTestRecord.js';
+import type { Isic3012SchemeEntry } from './Isic3012SchemeEntry.js';
+import type { Isic3012CrosswalkEdge } from './Isic3012CrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,41 +16,54 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ManufacturingLine {
+export namespace Isic3012ConceptNode {
   export type PropertyKeys =
-    | 'batchId'
-    | 'capacityPerDay'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isOperational'
-    | 'lastMaintenanceAt'
-    | 'lineId'
-    | 'lineName'
-    | 'testId'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly manufacturingLine: $SingleLinkAccessor<WaterTestRecord>;
-    readonly productionLines: $SingleLinkAccessor<ProductionBatch>;
-    readonly safetyConcerns: SafetyConcern.ObjectSet;
+    readonly crosswalkEdges: Isic3012CrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic3012SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'CanonicalLabel'
      */
-    readonly batchId: $PropType['string'] | undefined;
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CapacityPerDay'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly capacityPerDay: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClassificationCode'
+     */
+    readonly classificationCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -79,33 +91,33 @@ export namespace ManufacturingLine {
     /**
      *   property status: active
      *
-     *   display name: 'IsOperational'
+     *   display name: 'HierarchyDepth'
      */
-    readonly isOperational: $PropType['boolean'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastMaintenanceAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastMaintenanceAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LineId'
+     *   display name: 'ParentConceptCode'
      */
-    readonly lineId: $PropType['string'];
+    readonly parentConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LineName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly lineName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TestId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly testId: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,35 +133,35 @@ export namespace ManufacturingLine {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ManufacturingLine, ManufacturingLine.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic3012ConceptNode, Isic3012ConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ManufacturingLine.Props = keyof ManufacturingLine.Props,
-  > = $Osdk.Instance<ManufacturingLine, OPTIONS, K>;
+    K extends keyof Isic3012ConceptNode.Props = keyof Isic3012ConceptNode.Props,
+  > = $Osdk.Instance<Isic3012ConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ManufacturingLine.Props = keyof ManufacturingLine.Props,
+    K extends keyof Isic3012ConceptNode.Props = keyof Isic3012ConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ManufacturingLine extends $ObjectTypeDefinition {
+export interface Isic3012ConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ManufacturingLine';
-  primaryKeyApiName: 'lineId';
+  apiName: 'Isic3012ConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ManufacturingLine.ObjectSet;
-    props: ManufacturingLine.Props;
-    linksType: ManufacturingLine.Links;
-    strictProps: ManufacturingLine.StrictProps;
-    requiredProps: 'lineId';
-    apiName: 'ManufacturingLine';
-    description: 'A production line within the plant (hull-molding, rigging, final-assembly, or water-test) with scheduling and maintenance state.';
-    displayName: 'Manufacturing Line';
+    objectSet: Isic3012ConceptNode.ObjectSet;
+    props: Isic3012ConceptNode.Props;
+    linksType: Isic3012ConceptNode.Links;
+    strictProps: Isic3012ConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Isic3012ConceptNode';
+    description: 'Deterministic classification node implementing oac.SangyoKeizaiBunrui.';
+    displayName: 'ISIC-3012 Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -157,32 +169,43 @@ export interface ManufacturingLine extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      manufacturingLine: $ObjectMetadata.Link<WaterTestRecord, false>;
-      productionLines: $ObjectMetadata.Link<ProductionBatch, false>;
-      safetyConcerns: $ObjectMetadata.Link<SafetyConcern, true>;
+      crosswalkEdges: $ObjectMetadata.Link<Isic3012CrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic3012SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'lineId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'CanonicalLabel'
        */
-      batchId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CapacityPerDay'
+       *   display name: 'CanonicalTargetId'
        */
-      capacityPerDay: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClassificationCode'
+       */
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,33 +233,33 @@ export interface ManufacturingLine extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsOperational'
+       *   display name: 'HierarchyDepth'
        */
-      isOperational: $PropertyDef<'boolean', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastMaintenanceAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastMaintenanceAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LineId'
+       *   display name: 'ParentConceptCode'
        */
-      lineId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LineName'
+       *   display name: 'RepositoryAnchorId'
        */
-      lineName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TestId'
+       *   display name: 'SchemeEntryId'
        */
-      testId: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -250,21 +273,21 @@ export interface ManufacturingLine extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ManufacturingLine';
+    rid: 'ri.Isic3012ConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'lineId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ManufacturingLine = {
+export const Isic3012ConceptNode = {
   type: 'object',
-  apiName: 'ManufacturingLine',
+  apiName: 'Isic3012ConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'lineId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ManufacturingLine',
+    rid: 'ri.Isic3012ConceptNode',
   },
-} satisfies ManufacturingLine & { internalDoNotUseMetadata: { rid: string } } as ManufacturingLine;
+} satisfies Isic3012ConceptNode & { internalDoNotUseMetadata: { rid: string } } as Isic3012ConceptNode;

@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ManufacturingLine } from './ManufacturingLine.js';
+import type { Isic3012ConceptNode } from './Isic3012ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,37 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace WaterTestRecord {
+export namespace Isic3012CrosswalkEdge {
   export type PropertyKeys =
-    | 'buoyancyScore'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'passed'
-    | 'stabilityScore'
-    | 'testedAt'
-    | 'testId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly waterTestRecords: ManufacturingLine.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic3012ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BuoyancyScore'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly buoyancyScore: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -67,27 +82,33 @@ export namespace WaterTestRecord {
     /**
      *   property status: active
      *
-     *   display name: 'Passed'
+     *   display name: 'MappingRelation'
      */
-    readonly passed: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StabilityScore'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly stabilityScore: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TestedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly testedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TestId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly testId: $PropType['string'];
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -103,35 +124,35 @@ export namespace WaterTestRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<WaterTestRecord, WaterTestRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic3012CrosswalkEdge, Isic3012CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof WaterTestRecord.Props = keyof WaterTestRecord.Props,
-  > = $Osdk.Instance<WaterTestRecord, OPTIONS, K>;
+    K extends keyof Isic3012CrosswalkEdge.Props = keyof Isic3012CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic3012CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof WaterTestRecord.Props = keyof WaterTestRecord.Props,
+    K extends keyof Isic3012CrosswalkEdge.Props = keyof Isic3012CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface WaterTestRecord extends $ObjectTypeDefinition {
+export interface Isic3012CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'WaterTestRecord';
-  primaryKeyApiName: 'testId';
+  apiName: 'Isic3012CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: WaterTestRecord.ObjectSet;
-    props: WaterTestRecord.Props;
-    linksType: WaterTestRecord.Links;
-    strictProps: WaterTestRecord.StrictProps;
-    requiredProps: 'testId';
-    apiName: 'WaterTestRecord';
-    description: 'A record of buoyancy and stability testing performed on a finished boat on water-test benches.';
-    displayName: 'Water Test Record';
+    objectSet: Isic3012CrosswalkEdge.ObjectSet;
+    props: Isic3012CrosswalkEdge.Props;
+    linksType: Isic3012CrosswalkEdge.Links;
+    strictProps: Isic3012CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic3012CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-3012 concepts to external registries.';
+    displayName: 'ISIC-3012 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,30 +160,42 @@ export interface WaterTestRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      waterTestRecords: $ObjectMetadata.Link<ManufacturingLine, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic3012ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'testId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BuoyancyScore'
+       *   display name: 'CanonicalTargetId'
        */
-      buoyancyScore: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,27 +217,33 @@ export interface WaterTestRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Passed'
+       *   display name: 'MappingRelation'
        */
-      passed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StabilityScore'
+       *   display name: 'OntologyVerificationState'
        */
-      stabilityScore: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TestedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      testedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TestId'
+       *   display name: 'TargetConceptCode'
        */
-      testId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,21 +257,21 @@ export interface WaterTestRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.WaterTestRecord';
+    rid: 'ri.Isic3012CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'testId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const WaterTestRecord = {
+export const Isic3012CrosswalkEdge = {
   type: 'object',
-  apiName: 'WaterTestRecord',
+  apiName: 'Isic3012CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'testId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.WaterTestRecord',
+    rid: 'ri.Isic3012CrosswalkEdge',
   },
-} satisfies WaterTestRecord & { internalDoNotUseMetadata: { rid: string } } as WaterTestRecord;
+} satisfies Isic3012CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic3012CrosswalkEdge;
